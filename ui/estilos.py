@@ -1,50 +1,60 @@
 import streamlit as st
 
-from config import VERDE
-
 
 def aplicar_estilos():
 
-    st.markdown(
-        f"""
-        <style>
+    st.markdown("""
+    <style>
 
-        .main-title {{
-            color:{VERDE};
-            font-size:2.5rem;
-            font-weight:700;
-        }}
+    .stApp {
+        background: #ffffff !important;
+        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        padding-top: 20px;
+    }
 
-        .sub-title {{
-            color:#444444;
-            font-size:1.1rem;
-        }}
+    body {
+        background-color: rgb(171,190,76) !important;
+    }
 
-        div.stButton > button {{
-            width:100%;
-            height:70px;
-            font-size:18px;
-            font-weight:bold;
-            border-radius:12px;
-        }}
+    .main-title {
+        color: rgb(120,154,61);
+        font-size: 2.8rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-top: 15px;
+        margin-bottom: 0px;
+    }
 
-        .card-verde {{
-            background:#F4F9EC;
-            border-left:8px solid {VERDE};
-            padding:20px;
-            border-radius:10px;
-            margin-bottom:15px;
-        }}
+    .sub-title {
+        color: #4a4a4a;
+        font-size: 1.1rem;
+        margin-top: -5px;
+        margin-bottom: 25px;
+    }
 
-        .card-azul {{
-            background:#EEF6FF;
-            border-left:8px solid #0A84FF;
-            padding:20px;
-            border-radius:10px;
-            margin-bottom:15px;
-        }}
+    div.stButton > button {
+        background-color: rgb(120,154,61);
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+        height: 60px;
+        border-radius: 10px;
+        border: none;
+    }
 
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
+    div.stButton > button:hover {
+        background-color: rgb(100,134,41);
+        color: white;
+    }
+
+    .card-home {
+        background-color: #f8fbf3;
+        border: 2px solid rgb(120,154,61);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        min-height: 180px;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
