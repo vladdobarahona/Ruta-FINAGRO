@@ -105,35 +105,26 @@ def render_home(df):
     # --------------------------------
 
     with c1:
-
-        st.markdown(
-            """
-            <div class="card-home">
-
-                <h3>🌱 Pequeño Productor</h3>
-
-                <p>
+    
+        with st.container(border=True):
+    
+            st.subheader("🌱 Pequeño Productor")
+    
+            st.write(
+                """
                 Programas orientados a pequeños productores
                 rurales con acceso potencial a subsidios,
                 incentivos y garantías FAG.
-                </p>
-
-                <hr>
-
-                <b>Perfiles disponibles:</b>
-
-                <ul>
-                    <li>Mujer Rural</li>
-                    <li>Joven Rural</li>
-                    <li>Campesino</li>
-                    <li>General</li>
-                </ul>
-
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
+                """
+            )
+    
+            st.caption("Perfiles disponibles")
+    
+            st.write("✅ Mujer Rural")
+            st.write("✅ Joven Rural")
+            st.write("✅ Campesino")
+            st.write("✅ General")
+    
         st.button(
             "Explorar Pequeño Productor",
             use_container_width=True,
@@ -141,40 +132,30 @@ def render_home(df):
             on_click=seleccionar_productor,
             args=("Pequeño Productor",)
         )
-
     # --------------------------------
     # MEDIANO PRODUCTOR
     # --------------------------------
 
     with c2:
-
-        st.markdown(
-            """
-            <div class="card-home">
-
-                <h3>🚜 Mediano Productor</h3>
-
-                <p>
+        with st.container(border=True):
+    
+            st.subheader("🚜 Mediano Productor")
+    
+            st.write(
+                """
                 Alternativas diseñadas para fortalecer
                 productividad, modernización,
                 crecimiento e inversión.
-                </p>
-
-                <hr>
-
-                <b>Perfiles disponibles:</b>
-
-                <ul>
-                    <li>Mujer Rural</li>
-                    <li>Joven Rural</li>
-                    <li>Campesino</li>
-                    <li>General</li>
-                </ul>
-
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+                """
+            )
+    
+            st.caption("Perfiles disponibles")
+    
+            st.write("✅ Mujer Rural")
+            st.write("✅ Joven Rural")
+            st.write("✅ Campesino")
+            st.write("✅ General")
+   
 
         st.button(
             "Explorar Mediano Productor",
@@ -194,7 +175,7 @@ def render_home(df):
             """
             <div class="card-home">
 
-                <h3>🏭 Gran Productor</h3>
+                <h3></h3>
 
                 <p>
                 Soluciones financieras para proyectos
@@ -217,7 +198,25 @@ def render_home(df):
             """,
             unsafe_allow_html=True
         )
-
+        with st.container(border=True):
+    
+            st.subheader("🏭 Gran Productor")
+    
+            st.write(
+                """
+                Soluciones financieras para proyectos
+                empresariales, agroindustriales
+                y de gran escala.
+                """
+            )
+    
+            st.caption("Perfiles disponibles")
+    
+            st.write("✅ Mujer Rural")
+            st.write("✅ Joven Rural")
+            st.write("✅ Campesino")
+            st.write("✅ General")
+   
         st.button(
             "Explorar Gran Productor",
             use_container_width=True,
