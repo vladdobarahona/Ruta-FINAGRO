@@ -40,7 +40,7 @@ def render_home(
 
             <div class="sub-title">
                 Descubra las alternativas de financiación,
-                subsidios, garantías e incentivos
+                subsidios, garantías e incentivos disponibles
                 mediante un recorrido guiado.
             </div>
             """,
@@ -55,10 +55,10 @@ def render_home(
         """
         🌱 Bienvenido a Ruta FINAGRO.
 
-        Explora programas, líneas de crédito,
-        actividades financiables y beneficios
-        disponibles según el tipo y perfil
-        del productor.
+        Explore el portafolio de programas de financiación,
+        identifique alternativas compatibles con su perfil
+        y descubra líneas de crédito, subsidios, garantías
+        y beneficios disponibles.
         """
     )
 
@@ -78,7 +78,7 @@ def render_home(
     with m2:
 
         st.metric(
-            "Actividades",
+            "Actividades financiables",
             df_agd["Actividad financiable"].nunique()
         )
 
@@ -101,11 +101,11 @@ def render_home(
     st.divider()
 
     # ==================================================
-    # PRODUCTORES
+    # CLASIFICACIONES
     # ==================================================
 
     st.markdown(
-        "## Seleccione el tipo de productor"
+        "## Seleccione la clasificación del productor"
     )
 
     clasificaciones = (
@@ -118,37 +118,43 @@ def render_home(
     )
 
     clasificaciones = [
-        x
-        for x in clasificaciones
-        if x not in [
+        c
+        for c in clasificaciones
+        if c not in [
             "NO APLICA",
             "NO INFORMADO"
         ]
     ]
 
-    clasificaciones = sorted(
-        clasificaciones
-    )
+    orden = [
+        "PEQUEÑO INGRESOS BAJOS",
+        "PEQUEÑO",
+        "MEDIANO",
+        "GRANDE"
+    ]
 
-    cols = st.columns(
-        min(4, len(clasificaciones))
-    )
+    clasificaciones = [
+        x
+        for x in orden
+        if x in clasificaciones
+    ]
+
+    cols = st.columns(len(clasificaciones))
 
     descripcion = {
+
+        "PEQUEÑO INGRESOS BAJOS":
+            """
+            Productores con ingresos bajos
+            que cuentan con beneficios e
+            incentivos diferenciales.
+            """,
 
         "PEQUEÑO":
             """
             Productores rurales con acceso
             a programas especializados,
             subsidios y garantías FAG.
-            """,
-
-        "PEQUEÑO INGRESOS BAJOS":
-            """
-            Productores con ingresos bajos
-            que cuentan con beneficios
-            especiales e incentivos
-            diferenciales.
             """,
 
         "MEDIANO":
@@ -168,30 +174,26 @@ def render_home(
 
     iconos = {
 
-        "PEQUEÑO": "🌱",
-
         "PEQUEÑO INGRESOS BAJOS": "🌿",
-
+        "PEQUEÑO": "🌱",
         "MEDIANO": "🚜",
-
         "GRANDE": "🏭"
     }
 
     for i, clasificacion in enumerate(clasificaciones):
 
-        with cols[i % len(cols)]:
+        perfiles = (
+            df_productor.loc[
+                df_productor[
+                    "DES_CLASIFICACION_PRODUCTOR"
+                ] == clasificacion,
+                "DES_SUB_TIPO_PRODUCTOR"
+            ]
+            .dropna()
+            .nunique()
+        )
 
-            perfiles = (
-                df_productor.loc[
-                    df_productor[
-                        "DES_CLASIFICACION_PRODUCTOR"
-                    ]
-                    == clasificacion,
-                    "DES_SUB_TIPO_PRODUCTOR"
-                ]
-                .dropna()
-                .nunique()
-            )
+        with cols[i]:
 
             with st.container(border=True):
 
@@ -202,7 +204,7 @@ def render_home(
                 st.write(
                     descripcion.get(
                         clasificacion,
-                        "Explora programas y alternativas de financiación."
+                        ""
                     )
                 )
 
@@ -227,20 +229,21 @@ def render_home(
 
     st.markdown(
         """
-        ## ¿Cómo funciona?
-
+        #
         **1.** Seleccione la clasificación del productor.
 
         **2.** Seleccione el perfil específico.
 
         **3.** Seleccione la actividad financiable.
 
-        **4.** Seleccione línea de crédito, grupo y destino.
+        **4.** Seleccione línea de crédito.
 
-        **5.** Descubra los programas compatibles.
+        **5.** Seleccione grupo y destino.
 
-        **6.** Consulte tasas, subsidios y condiciones.
+        **6.** Consulte los programas compatibles.
 
-        **7.** Descargue el resultado en Excel.
+        **7.** Revise tasas, subsidios, FAG y condiciones.
+
+        **8.** Descargue el resultado final en Excel.
         """
     )
