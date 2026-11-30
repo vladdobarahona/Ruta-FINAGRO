@@ -117,7 +117,12 @@ def render_home(df):
                 incentivos y garantías FAG.
                 """
             )
-        
+            st.caption("Perfiles disponibles")
+    
+            st.write("✅ Mujer Rural")
+            st.write("✅ Joven Rural")
+            st.write("✅ Campesino")
+            st.write("✅ General")
             st.metric(
                 "Programas disponibles",
                 9
