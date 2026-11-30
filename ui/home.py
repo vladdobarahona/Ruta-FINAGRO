@@ -9,13 +9,19 @@ def seleccionar_productor(tipo):
     st.rerun()
 
 
-def render_home(df):
+def render_home(
+    df_agd,
+    df_productor,
+    df_prog_dest,
+    df_prog_prod,
+    df_prog_tasa
+):
 
-    # ==========================
+    # ==================================================
     # ENCABEZADO
-    # ==========================
+    # ==================================================
 
-    col1, col2 = st.columns([1, 3])
+    col1, col2 = st.columns([1, 4])
 
     with col1:
 
@@ -34,191 +40,207 @@ def render_home(df):
 
             <div class="sub-title">
                 Descubra las alternativas de financiación,
-                subsidios, garantías e incentivos disponibles
+                subsidios, garantías e incentivos
                 mediante un recorrido guiado.
             </div>
             """,
             unsafe_allow_html=True
         )
 
-    # ==========================
-    # MENSAJE BIENVENIDA
-    # ==========================
+    # ==================================================
+    # BIENVENIDA
+    # ==================================================
 
     st.info(
         """
         🌱 Bienvenido a Ruta FINAGRO.
 
-        Explore el portafolio de programas de financiación,
-        identifique alternativas con subsidio y descubra
-        opciones adaptadas a su perfil productivo.
+        Explora programas, líneas de crédito,
+        actividades financiables y beneficios
+        disponibles según el tipo y perfil
+        del productor.
         """
     )
 
-    # ==========================
+    # ==================================================
     # MÉTRICAS
-    # ==========================
+    # ==================================================
 
     m1, m2, m3, m4 = st.columns(4)
 
     with m1:
+
         st.metric(
             "Programas",
-            df["PROGRAMA"].nunique()
+            df_prog_dest["nombrePrograma"].nunique()
         )
 
     with m2:
+
         st.metric(
-            "Categorías",
-            df["CATEGORIA"].nunique()
+            "Actividades",
+            df_agd["Actividad financiable"].nunique()
         )
 
     with m3:
+
         st.metric(
             "Destinos",
-            df["DESTINO"].nunique()
+            df_agd["Destino"].nunique()
         )
 
     with m4:
+
         st.metric(
-            "Con subsidio",
-            df.loc[
-                df["SUBSIDIO"] == "Sí",
-                "PROGRAMA"
+            "Perfiles",
+            df_productor[
+                "DES_SUB_TIPO_PRODUCTOR"
             ].nunique()
         )
 
     st.divider()
 
-    # ==========================
+    # ==================================================
     # PRODUCTORES
-    # ==========================
+    # ==================================================
 
     st.markdown(
         "## Seleccione el tipo de productor"
     )
 
-    c1, c2, c3 = st.columns(3)
+    clasificaciones = (
+        df_productor[
+            "DES_CLASIFICACION_PRODUCTOR"
+        ]
+        .dropna()
+        .unique()
+        .tolist()
+    )
 
-    # --------------------------------
-    # PEQUEÑO PRODUCTOR
-    # --------------------------------
+    clasificaciones = [
+        x
+        for x in clasificaciones
+        if x not in [
+            "NO APLICA",
+            "NO INFORMADO"
+        ]
+    ]
 
-    with c1:
-    
-        with st.container(border=True):
+    clasificaciones = sorted(
+        clasificaciones
+    )
 
-            st.subheader("🌱 Pequeño Productor")
-        
-            st.write(
-                """
-                Programas para pequeños productores rurales,
-                incluyendo líneas con subsidio,
-                incentivos y garantías FAG.
-                """
+    cols = st.columns(
+        min(4, len(clasificaciones))
+    )
+
+    descripcion = {
+
+        "PEQUEÑO":
+            """
+            Productores rurales con acceso
+            a programas especializados,
+            subsidios y garantías FAG.
+            """,
+
+        "PEQUEÑO INGRESOS BAJOS":
+            """
+            Productores con ingresos bajos
+            que cuentan con beneficios
+            especiales e incentivos
+            diferenciales.
+            """,
+
+        "MEDIANO":
+            """
+            Alternativas para crecimiento,
+            modernización e incremento
+            de productividad.
+            """,
+
+        "GRANDE":
+            """
+            Soluciones para proyectos
+            empresariales y agroindustriales
+            de gran escala.
+            """
+    }
+
+    iconos = {
+
+        "PEQUEÑO": "🌱",
+
+        "PEQUEÑO INGRESOS BAJOS": "🌿",
+
+        "MEDIANO": "🚜",
+
+        "GRANDE": "🏭"
+    }
+
+    for i, clasificacion in enumerate(clasificaciones):
+
+        with cols[i % len(cols)]:
+
+            perfiles = (
+                df_productor.loc[
+                    df_productor[
+                        "DES_CLASIFICACION_PRODUCTOR"
+                    ]
+                    == clasificacion,
+                    "DES_SUB_TIPO_PRODUCTOR"
+                ]
+                .dropna()
+                .nunique()
             )
-            st.caption("Perfiles disponibles")
-    
-            st.write("✅ Mujer Rural")
-            st.write("✅ Joven Rural")
-            st.write("✅ Campesino")
-            st.write("✅ General")
-            st.metric(
-                "Programas disponibles",
-                9
+
+            with st.container(border=True):
+
+                st.subheader(
+                    f"{iconos.get(clasificacion,'📌')} {clasificacion}"
+                )
+
+                st.write(
+                    descripcion.get(
+                        clasificacion,
+                        "Explora programas y alternativas de financiación."
+                    )
+                )
+
+                st.metric(
+                    "Perfiles disponibles",
+                    perfiles
+                )
+
+            st.button(
+                f"Explorar {clasificacion}",
+                use_container_width=True,
+                key=f"btn_{clasificacion}",
+                on_click=seleccionar_productor,
+                args=(clasificacion,)
             )
-    
-        st.button(
-            "Explorar Pequeño Productor",
-            use_container_width=True,
-            key="pp",
-            on_click=seleccionar_productor,
-            args=("Pequeño Productor",)
-        )
-    # --------------------------------
-    # MEDIANO PRODUCTOR
-    # --------------------------------
-
-    with c2:
-        with st.container(border=True):
-    
-            st.subheader("🚜 Mediano Productor")
-    
-            st.write(
-                """
-                Alternativas diseñadas para fortalecer
-                productividad, modernización,
-                crecimiento e inversión.
-                """
-            )
-    
-            st.caption("Perfiles disponibles")
-    
-            st.write("✅ Mujer Rural")
-            st.write("✅ Joven Rural")
-            st.write("✅ Campesino")
-            st.write("✅ General")
-   
-
-        st.button(
-            "Explorar Mediano Productor",
-            use_container_width=True,
-            key="mp",
-            on_click=seleccionar_productor,
-            args=("Mediano Productor",)
-        )
-
-    # --------------------------------
-    # GRAN PRODUCTOR
-    # --------------------------------
-
-    with c3:
-
-        with st.container(border=True):
-    
-            st.subheader("🏭 Gran Productor")
-    
-            st.write(
-                """
-                Soluciones financieras para proyectos
-                empresariales, agroindustriales
-                y de gran escala.
-                """
-            )
-    
-            st.caption("Perfiles disponibles")
-    
-            st.write("✅ Mujer Rural")
-            st.write("✅ Joven Rural")
-            st.write("✅ Campesino")
-            st.write("✅ General")
-   
-        st.button(
-            "Explorar Gran Productor",
-            use_container_width=True,
-            key="gp",
-            on_click=seleccionar_productor,
-            args=("Gran Productor",)
-        )
 
     st.divider()
 
-    # ==========================
+    # ==================================================
     # CÓMO FUNCIONA
-    # ==========================
+    # ==================================================
 
     st.markdown(
         """
         ## ¿Cómo funciona?
 
-        **1.** Seleccione el tipo de productor.
+        **1.** Seleccione la clasificación del productor.
 
         **2.** Seleccione el perfil específico.
 
-        **3.** Indique qué desea financiar.
+        **3.** Seleccione la actividad financiable.
 
-        **4.** Explore alternativas con y sin subsidio.
+        **4.** Seleccione línea de crédito, grupo y destino.
 
-        **5.** Obtenga un resumen de los programas compatibles.
+        **5.** Descubra los programas compatibles.
+
+        **6.** Consulte tasas, subsidios y condiciones.
+
+        **7.** Descargue el resultado en Excel.
         """
     )
