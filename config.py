@@ -1,18 +1,18 @@
-COL = {
-    "grupo": "grupo",
-    "tasa_cliente": "tasa_cliente",
-    "tasa_banco": "tasa_banco",
-    "segmento": "segmento",
-    "inversion": "que_invertir",
-    "recurso": "tipo_recurso",
-}
+VERDE = "#7A9A3D"
 
-GROUP_MAP = {
-    "Pequeño Productor de Ingresos Bajos": "Pequeño Productor de Ingresos Bajos",
-    "Pequeño Productor": "Pequeño Productor",
-    "Mediano Productor": "Mediano Productor",
-    "Gran Productor": "Gran Productor",
-    "MIPYMES Rurales Microempresa": "MIPYMES Rurales Microempresa",
-}
+NOMBRE_APP = "Ruta FINAGRO"
 
-VERDE = "rgb(120,154,61)"
+PROGRAMAS_SUBSIDIO = [
+    "LEC Desarrollo Productivo",
+    "LEC Economía Popular",
+    "LEC Ruralidad",
+    "ICR Productividad",
+    "ICR Ambiental"
+]
+
+PROGRAMAS_SIN_SUBSIDIO = [
+    "Crédito Ordinario",
+    "Crédito Comercial Rural",
+    "Línea General Inversión",
+    "Capital de Trabajo"
+]
