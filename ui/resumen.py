@@ -51,15 +51,26 @@ def render_resumen():
             hide_index=True
         )
 
-        csv = programas.to_csv(
-            index=False
-        ).encode("utf-8-sig")
+        from io import BytesIO
+        import pandas as pd
+        buffer = BytesIO()
 
+        with pd.ExcelWriter(
+            buffer,
+            engine="openpyxl"
+        ) as writer:
+        
+            programas.to_excel(
+                writer,
+                sheet_name="Ruta FINAGRO",
+                index=False
+            )
+        
         st.download_button(
-            "⬇ Descargar resultados",
-            csv,
-            file_name="ruta_finagro.csv",
-            mime="text/csv"
+            "⬇ Descargar resultados en Excel",
+            data=buffer.getvalue(),
+            file_name="ruta_finagro.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         )
 
     st.divider()
