@@ -1,6 +1,11 @@
 import streamlit as st
 
-from datos.generador_portafolio import generar_df_portafolio
+from datos.carga import (
+    cargar_actividad_grupo_destino,
+    cargar_programa_destino,
+    cargar_programa_productor,
+    cargar_programa_tasa,
+)
 import pandas as pd
 from ui.estilos import aplicar_estilos
 
