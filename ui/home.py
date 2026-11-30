@@ -12,22 +12,22 @@ def seleccionar_productor(tipo):
 def render_home():
 
     col1, col2 = st.columns([1, 3])
-
+    
     with col1:
-
+    
         st.image(
             "https://www.finagro.com.co/sites/default/files/logo-front-finagro.png",
             width=180
         )
-
+    
     with col2:
-
+    
         st.markdown(
             """
             <h1 class="main-title">
                 Ruta de Navegación del Portafolio FINAGRO
             </h1>
-
+    
             <div class="sub-title">
                 Descubra las alternativas de financiación,
                 subsidios y programas FINAGRO mediante un
@@ -36,7 +36,40 @@ def render_home():
             """,
             unsafe_allow_html=True
         )
-
+    
+    # AQUÍ
+    st.info(
+        """
+        🌱 Bienvenido a Ruta FINAGRO.
+    
+        Navegue por el portafolio y descubra alternativas de financiación,
+        subsidios, incentivos y programas disponibles para su tipo de productor.
+        """
+    )
+    
+    # MÉTRICAS AQUÍ
+    m1, m2, m3, m4 = st.columns(4)
+    
+    m1.metric(
+        "Programas",
+        "9"
+    )
+    
+    m2.metric(
+        "Categorías",
+        "4"
+    )
+    
+    m3.metric(
+        "Destinos",
+        "19"
+    )
+    
+    m4.metric(
+        "Con subsidio",
+        "5"
+    )
+    
     st.divider()
 
     st.markdown(
@@ -53,20 +86,23 @@ def render_home():
             """
             <div class="card-home">
                 <h3>🌱 Pequeño Productor</h3>
-
-                Mujer Rural<br>
-                Joven Rural<br>
-                Campesino<br>
-                General
-
-                <br><br>
-
+        
+                <ul>
+                    <li>Mujer Rural</li>
+                    <li>Joven Rural</li>
+                    <li>Campesino</li>
+                    <li>General</li>
+                </ul>
+        
+                <p>
                 Acceda a programas con subsidio,
-                FAG y líneas especiales.
+                incentivos y garantías FAG.
+                </p>
             </div>
             """,
             unsafe_allow_html=True
         )
+
 
         st.button(
             "Ver alternativas PP",
@@ -83,15 +119,17 @@ def render_home():
             <div class="card-home">
                 <h3>🚜 Mediano Productor</h3>
 
-                Mujer Rural<br>
-                Joven Rural<br>
-                Campesino<br>
-                General
-
-                <br><br>
-
-                Explore líneas para
-                inversión y crecimiento.
+                <ul>
+                    <li>Mujer Rural</li>
+                    <li>Joven Rural</li>
+                    <li>Campesino</li>
+                    <li>General</li>
+                </ul>
+        
+                <p>
+                Acceda a programas con subsidio,
+                incentivos y garantías FAG.
+                </p>
             </div>
             """,
             unsafe_allow_html=True
@@ -112,15 +150,17 @@ def render_home():
             <div class="card-home">
                 <h3>🏭 Gran Productor</h3>
 
-                Mujer Rural<br>
-                Joven Rural<br>
-                Campesino<br>
-                General
-
-                <br><br>
-
-                Conozca soluciones para
-                proyectos agroindustriales.
+                <ul>
+                    <li>Mujer Rural</li>
+                    <li>Joven Rural</li>
+                    <li>Campesino</li>
+                    <li>General</li>
+                </ul>
+        
+                <p>
+                Acceda a programas con subsidio,
+                incentivos y garantías FAG.
+                </p>
             </div>
             """,
             unsafe_allow_html=True
