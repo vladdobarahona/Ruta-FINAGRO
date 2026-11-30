@@ -1,7 +1,7 @@
 import streamlit as st
 
 from datos.generador_portafolio import generar_df_portafolio
-
+import pandas as pd
 from ui.estilos import aplicar_estilos
 
 from ui.home import render_home
@@ -28,7 +28,7 @@ S.setdefault("tipo_productor", None)
 S.setdefault("perfil", None)
 S.setdefault("categoria", None)
 S.setdefault("destino", None)
-S.setdefault("programas", None)
+S.setdefault("programas", pd.DataFrame())
 
 if S.pantalla == "home":
     render_home()
