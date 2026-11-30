@@ -26,3 +26,23 @@ def cargar_actividad_grupo_destino():
     )
 
     return df
+    
+def cargar_programa_destino():
+
+    return pd.read_excel(
+        BASE / "programa_destino.xlsx"
+    )
+
+
+def cargar_programa_productor():
+
+    return pd.read_excel(
+        BASE / "programa_productor.xlsx"
+    )
+
+
+def cargar_programa_tasa():
+
+    return pd.read_excel(
+        BASE / "programa_tasa.xlsx"
+    )
