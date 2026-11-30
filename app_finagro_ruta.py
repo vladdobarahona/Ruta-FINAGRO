@@ -9,7 +9,6 @@ from datos.carga import (
     cargar_productor_subtipo
 )
 
-
 from ui.estilos import aplicar_estilos
 
 from ui.home import render_home
@@ -37,12 +36,14 @@ aplicar_estilos()
 
 df_agd = cargar_actividad_grupo_destino()
 
+df_productor = cargar_productor_subtipo()
+
 df_prog_dest = cargar_programa_destino()
 
 df_prog_prod = cargar_programa_productor()
 
 df_prog_tasa = cargar_programa_tasa()
-df_productor = cargar_productor_subtipo()
+
 # ==================================================
 # SESSION STATE
 # ==================================================
@@ -73,6 +74,7 @@ if S.pantalla == "home":
 
     render_home(
         df_agd,
+        df_productor,
         df_prog_dest,
         df_prog_prod,
         df_prog_tasa
@@ -80,7 +82,9 @@ if S.pantalla == "home":
 
 elif S.pantalla == "perfil":
 
-    render_perfil()
+    render_perfil(
+        df_productor
+    )
 
 elif S.pantalla == "destino":
 
