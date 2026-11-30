@@ -9,7 +9,7 @@ def seleccionar_productor(tipo):
     st.rerun()
 
 
-render_home(
+def render_home(
     df_agd,
     df_productor,
     df_prog_dest,
