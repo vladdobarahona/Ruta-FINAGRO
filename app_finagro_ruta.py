@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 from datos.carga import (
     cargar_actividad_grupo_destino,
@@ -6,7 +7,7 @@ from datos.carga import (
     cargar_programa_productor,
     cargar_programa_tasa,
 )
-import pandas as pd
+
 from ui.estilos import aplicar_estilos
 
 from ui.home import render_home
@@ -16,6 +17,10 @@ from ui.programas import render_programas
 from ui.resumen import render_resumen
 
 
+# ==================================================
+# CONFIGURACIÓN
+# ==================================================
+
 st.set_page_config(
     page_title="Ruta FINAGRO",
     page_icon="🌱",
@@ -24,28 +29,71 @@ st.set_page_config(
 
 aplicar_estilos()
 
-df_portafolio = generar_df_portafolio()
+# ==================================================
+# CARGA DE CATÁLOGOS
+# ==================================================
+
+df_agd = cargar_actividad_grupo_destino()
+
+df_prog_dest = cargar_programa_destino()
+
+df_prog_prod = cargar_programa_productor()
+
+df_prog_tasa = cargar_programa_tasa()
+
+# ==================================================
+# SESSION STATE
+# ==================================================
 
 S = st.session_state
 
 S.setdefault("pantalla", "home")
+
 S.setdefault("tipo_productor", None)
+
 S.setdefault("perfil", None)
-S.setdefault("categoria", None)
+
+S.setdefault("actividad", None)
+
+S.setdefault("linea_credito", None)
+
+S.setdefault("grupo", None)
+
 S.setdefault("destino", None)
+
 S.setdefault("programas", pd.DataFrame())
 
+# ==================================================
+# NAVEGACIÓN
+# ==================================================
+
 if S.pantalla == "home":
-    render_home(df_portafolio)
+
+    render_home(
+        df_agd,
+        df_prog_dest,
+        df_prog_prod,
+        df_prog_tasa
+    )
 
 elif S.pantalla == "perfil":
+
     render_perfil()
 
 elif S.pantalla == "destino":
-    render_destino(df_portafolio)
+
+    render_destino(
+        df_agd
+    )
 
 elif S.pantalla == "programas":
-    render_programas(df_portafolio)
+
+    render_programas(
+        df_prog_dest,
+        df_prog_prod,
+        df_prog_tasa
+    )
 
 elif S.pantalla == "resumen":
+
     render_resumen()
