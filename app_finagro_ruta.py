@@ -130,7 +130,8 @@ def load_data(file=None):
 
 with st.sidebar:
     st.header("Datos")
-    up = st.file_uploader("Sube tu base de productos (csv/xlsx)", type=["csv", "xlsx"]) df = load_data(up)
+    up = st.file_uploader("Sube tu base de productos (csv/xlsx)", type=["csv", "xlsx"]) 
+    df = load_data(up)
 
 # ======================================================================
 # Header
