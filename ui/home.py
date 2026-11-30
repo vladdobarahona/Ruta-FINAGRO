@@ -107,23 +107,21 @@ def render_home(df):
     with c1:
     
         with st.container(border=True):
-    
+
             st.subheader("🌱 Pequeño Productor")
-    
+        
             st.write(
                 """
-                Programas orientados a pequeños productores
-                rurales con acceso potencial a subsidios,
+                Programas para pequeños productores rurales,
+                incluyendo líneas con subsidio,
                 incentivos y garantías FAG.
                 """
             )
-    
-            st.caption("Perfiles disponibles")
-    
-            st.write("✅ Mujer Rural")
-            st.write("✅ Joven Rural")
-            st.write("✅ Campesino")
-            st.write("✅ General")
+        
+            st.metric(
+                "Programas disponibles",
+                9
+            )
     
         st.button(
             "Explorar Pequeño Productor",
@@ -171,33 +169,6 @@ def render_home(df):
 
     with c3:
 
-        st.markdown(
-            """
-            <div class="card-home">
-
-                <h3></h3>
-
-                <p>
-                Soluciones financieras para proyectos
-                empresariales, agroindustriales
-                y de gran escala.
-                </p>
-
-                <hr>
-
-                <b>Perfiles disponibles:</b>
-
-                <ul>
-                    <li>Mujer Rural</li>
-                    <li>Joven Rural</li>
-                    <li>Campesino</li>
-                    <li>General</li>
-                </ul>
-
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
         with st.container(border=True):
     
             st.subheader("🏭 Gran Productor")
