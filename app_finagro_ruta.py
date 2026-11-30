@@ -40,7 +40,7 @@ df_prog_dest = cargar_programa_destino()
 df_prog_prod = cargar_programa_productor()
 
 df_prog_tasa = cargar_programa_tasa()
-
+df_productor = cargar_productor_subtipo()
 # ==================================================
 # SESSION STATE
 # ==================================================
