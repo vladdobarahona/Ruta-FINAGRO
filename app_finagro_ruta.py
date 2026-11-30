@@ -1,45 +1,46 @@
 import streamlit as st
 
-from config import *
-from datos.carga import load_data
-from servicios.uvb import obtener_uvb
+from datos.generador_portafolio import generar_df_portafolio
 
 from ui.estilos import aplicar_estilos
-from ui.paso1 import render_paso1
-from ui.paso2 import render_paso2
-from ui.paso3 import render_paso3
+
+from ui.home import render_home
+from ui.perfil import render_perfil
+from ui.destino import render_destino
+from ui.programas import render_programas
+from ui.resumen import render_resumen
 
 
 st.set_page_config(
     page_title="Ruta FINAGRO",
     page_icon="🌱",
-    layout="wide",
+    layout="wide"
 )
 
 aplicar_estilos()
 
+df_portafolio = generar_df_portafolio()
+
 S = st.session_state
 
-S.setdefault("step", 1)
-S.setdefault("grupo", None)
-S.setdefault("opciones", [])
-S.setdefault("sel", None)
+S.setdefault("pantalla", "home")
+S.setdefault("tipo_productor", None)
+S.setdefault("perfil", None)
+S.setdefault("categoria", None)
+S.setdefault("destino", None)
+S.setdefault("programas", None)
 
-uvb_data = obtener_uvb()
+if S.pantalla == "home":
+    render_home()
 
-with st.sidebar:
-    archivo = st.file_uploader(
-        "Base de productos",
-        ["csv", "xlsx"]
-    )
+elif S.pantalla == "perfil":
+    render_perfil()
 
-df = load_data(archivo)
+elif S.pantalla == "destino":
+    render_destino(df_portafolio)
 
-if S.step == 1:
-    render_paso1(S, uvb_data["uvb"])
+elif S.pantalla == "programas":
+    render_programas(df_portafolio)
 
-elif S.step == 2:
-    render_paso2(S, df)
-
-else:
-    render_paso3(S)
+elif S.pantalla == "resumen":
+    render_resumen()
