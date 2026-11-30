@@ -1,62 +1,33 @@
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
 
-from streamlit import cache_data
-
-from config import COL
+BASE = Path(__file__).resolve().parent
 
 
-@cache_data
-def load_data(file=None):
+def cargar_actividad_grupo_destino():
 
-    if file is not None:
+    return pd.read_excel(
+        BASE / "actividad_grupo_destino.xlsx"
+    )
 
-        if file.name.endswith(".xlsx"):
-            return pd.read_excel(file)
 
-        try:
-            return pd.read_csv(file, encoding="utf-8")
-        except UnicodeDecodeError:
-            return pd.read_csv(file, encoding="latin-1")
+def cargar_programa_destino():
 
-    rng = np.random.default_rng(1)
+    return pd.read_excel(
+        BASE / "programa_destino.xlsx"
+    )
 
-    n = 200
 
-    return pd.DataFrame(
-        {
-            COL["grupo"]:
-                rng.choice(
-                    [
-                        "Pequeño Productor",
-                        "Mediano Productor",
-                        "Gran Productor",
-                    ],
-                    n,
-                ),
+def cargar_programa_productor():
 
-            COL["segmento"]:
-                rng.choice(
-                    ["Programa A", "Programa B", "Programa C"],
-                    n,
-                ),
+    return pd.read_excel(
+        BASE / "programa_productor.xlsx"
+    )
 
-            COL["inversion"]:
-                rng.choice(
-                    ["Siembra", "Ganado", "Infraestructura"],
-                    n,
-                ),
 
-            COL["recurso"]:
-                rng.choice(
-                    ["Capital de trabajo", "Inversión"],
-                    n,
-                ),
+def cargar_programa_tasa():
 
-            COL["tasa_cliente"]:
-                rng.uniform(5, 15, n).round(2),
-
-            COL["tasa_banco"]:
-                rng.uniform(3, 10, n).round(2),
-        }
+    return pd.read_excel(
+        BASE / "programa_tasa.xlsx"
     )
