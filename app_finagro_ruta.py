@@ -31,7 +31,7 @@ S.setdefault("destino", None)
 S.setdefault("programas", pd.DataFrame())
 
 if S.pantalla == "home":
-    render_home()
+    render_home(df_portafolio)
 
 elif S.pantalla == "perfil":
     render_perfil()
