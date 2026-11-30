@@ -2,7 +2,7 @@ VERDE = "#7A9A3D"
 
 NOMBRE_APP = "Ruta FINAGRO"
 
-PROGRAMAS_SUBSIDIO = [
+PROGRAMAS_CON_SUBSIDIO = [
     "LEC Desarrollo Productivo",
     "LEC Economía Popular",
     "LEC Ruralidad",
