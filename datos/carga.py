@@ -46,3 +46,9 @@ def cargar_programa_tasa():
     return pd.read_excel(
         BASE / "programa_tasa.xlsx"
     )
+
+def cargar_productor_subtipo():
+
+    return pd.read_excel(
+        BASE / "productor_subtipo.xlsx"
+    )
