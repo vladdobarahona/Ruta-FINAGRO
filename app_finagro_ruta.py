@@ -3,9 +3,10 @@ import pandas as pd
 
 from datos.carga import (
     cargar_actividad_grupo_destino,
-    cargar_programa_destino,
+    cargar_producta_destino,
     cargar_programa_productor,
     cargar_programa_tasa,
+    cargar_productor_subtipo
 )
 
 from ui.estilos import aplicar_estilos
