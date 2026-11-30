@@ -1,46 +1,61 @@
 import streamlit as st
 
 
-def render_perfil():
+def render_perfil(df_productor):
 
-    tipo = st.session_state.tipo_productor
+    clasificacion = st.session_state.tipo_productor
 
     st.subheader("👤 Perfil del productor")
 
-    st.caption(f"Tipo seleccionado: {tipo}")
+    st.caption(
+        f"Clasificación seleccionada: {clasificacion}"
+    )
 
-    perfiles = []
-
-    if tipo == "Pequeño Productor":
-
-        perfiles = [
-            "Mujer Rural PP",
-            "Joven Rural PP",
-            "Campesino PP",
-            "Pequeño Productor General"
+    perfiles = (
+        df_productor.loc[
+            df_productor[
+                "DES_CLASIFICACION_PRODUCTOR"
+            ] == clasificacion,
+            "DES_SUB_TIPO_PRODUCTOR"
         ]
+        .dropna()
+        .sort_values()
+        .unique()
+        .tolist()
+    )
 
-    elif tipo == "Mediano Productor":
+    if len(perfiles) == 0:
 
-        perfiles = [
-            "Mujer Rural MP",
-            "Joven Rural MP",
-            "Campesino MP",
-            "Mediano Productor General"
-        ]
+        st.warning(
+            """
+            No se encontraron perfiles
+            para la clasificación seleccionada.
+            """
+        )
 
-    elif tipo == "Gran Productor":
+        if st.button("⬅ Volver"):
 
-        perfiles = [
-            "Mujer Rural GP",
-            "Joven Rural GP",
-            "Campesino GP",
-            "Gran Productor General"
-        ]
+            st.session_state.pantalla = "home"
+            st.rerun()
 
-    seleccion = st.radio(
-        "Seleccione su perfil",
+        return
+
+    st.metric(
+        "Perfiles disponibles",
+        len(perfiles)
+    )
+
+    seleccion = st.selectbox(
+        "Seleccione el perfil del productor",
         perfiles
+    )
+
+    st.info(
+        f"""
+        Clasificación: {clasificacion}
+
+        Perfil seleccionado: {seleccion}
+        """
     )
 
     c1, c2 = st.columns(2)
@@ -50,12 +65,18 @@ def render_perfil():
         if st.button("⬅ Volver"):
 
             st.session_state.pantalla = "home"
+
             st.rerun()
 
     with c2:
 
-        if st.button("Continuar ➡", type="primary"):
+        if st.button(
+            "Continuar ➡",
+            type="primary"
+        ):
 
             st.session_state.perfil = seleccion
+
             st.session_state.pantalla = "destino"
+
             st.rerun()
