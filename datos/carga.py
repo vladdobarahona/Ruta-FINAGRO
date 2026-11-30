@@ -10,6 +10,12 @@ def cargar_actividad_grupo_destino():
         BASE / "actividad_grupo_destino.xlsx"
     )
 
+    df["cod_destino"] = (
+        df["DES_DESTINO_CREDITO_AGR"]
+        .astype(str)
+        .str[:6]
+    )
+
     df = df.rename(
         columns={
             "ACTIVIDAD_FINANCIABLE": "Actividad financiable",
@@ -20,24 +26,3 @@ def cargar_actividad_grupo_destino():
     )
 
     return df
-
-
-def cargar_programa_destino():
-
-    return pd.read_excel(
-        BASE / "programa_destino.xlsx"
-    )
-
-
-def cargar_programa_productor():
-
-    return pd.read_excel(
-        BASE / "programa_productor.xlsx"
-    )
-
-
-def cargar_programa_tasa():
-
-    return pd.read_excel(
-        BASE / "programa_tasa.xlsx"
-    )
