@@ -1,11 +1,8 @@
 import pandas as pd
 import numpy as np
 
-from config import (
-    PROGRAMAS_CON_SUBSIDIO,
-    PROGRAMAS_SIN_SUBSIDIO
-)
-
+from config import PROGRAMAS_CON_SUBSIDIO
+from config import PROGRAMAS_SIN_SUBSIDIO
 
 def generar_df_portafolio():
 
