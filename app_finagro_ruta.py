@@ -26,7 +26,9 @@ COL = {
     "inversion": "que_invertir",
     "recurso": "tipo_recurso",
 }
-# calculator result  ->  value used in df[COL["grupo"]]  (edit the right side) GROUP_MAP = {
+# calculator 
+#result  ->  value used in df[COL["grupo"]]  (edit the right side) 
+GROUP_MAP = {
     "Pequeño Productor de Ingresos Bajos": "Pequeño Productor de Ingresos Bajos",
     "Pequeño Productor": "Pequeño Productor",
     "Mediano Productor": "Mediano Productor",
