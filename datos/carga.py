@@ -1,14 +1,14 @@
 from pathlib import Path
 import pandas as pd
+import streamlit as st
 
 BASE = Path(__file__).resolve().parent
 
+
 @st.cache_data
 def cargar_actividad_grupo_destino():
-
     df = pd.read_excel(
-        BASE / "actividad_grupo_destino.xlsx",
-        engine="openpyxl"
+        BASE / "actividad_grupo_destino.xlsx"
     )
 
     df["cod_destino"] = (
@@ -17,53 +17,33 @@ def cargar_actividad_grupo_destino():
         .str[:6]
     )
 
-    df = df.rename(
-        columns={
-            "ACTIVIDAD_FINANCIABLE": "Actividad financiable",
-            "DES_LINEA_CREDITO": "Línea de crédito",
-            "DES_GRUPO": "Grupo",
-            "DES_DESTINO_CREDITO_AGR": "Destino",
-        }
-    )
+    return df
 
-    return df.fillna("").to_dict(orient="records")
 
 @st.cache_data
 def cargar_programa_destino():
-
-    df = pd.read_excel(
+    return pd.read_excel(
         BASE / "programa_destino.xlsx",
-        engine="openpyxl"
+        dtype={"cod_destino": str}
     )
 
-    return df.fillna("").to_dict(orient="records")
 
 @st.cache_data
 def cargar_programa_productor():
-
-    df = pd.read_excel(
-        BASE / "programa_productor.xlsx",
-        engine="openpyxl"
+    return pd.read_excel(
+        BASE / "programa_productor.xlsx"
     )
 
-    return df.fillna("").to_dict(orient="records")
 
 @st.cache_data
 def cargar_programa_tasa():
-
-    df = pd.read_excel(
-        BASE / "programa_tasa.xlsx",
-        engine="openpyxl"
+    return pd.read_excel(
+        BASE / "programa_tasa.xlsx"
     )
 
-    return df.fillna("").to_dict(orient="records")
 
 @st.cache_data
-def cargar_productor_subtipo():
-
-    df = pd.read_excel(
-        BASE / "productor_subtipo.xlsx",
-        engine="openpyxl"
+def cargar_productores():
+    return pd.read_excel(
+        BASE / "productores.xlsx"
     )
-
-    return df.fillna("").to_dict(orient="records")
