@@ -1,4 +1,6 @@
 import streamlit as st
+import pandas as pd
+
 
 def render_programas(
     df_prog_dest,
@@ -9,50 +11,53 @@ def render_programas(
     st.subheader("📋 Programas compatibles")
 
     destino = st.session_state.destino
-    tipo_productor = st.session_state.tipo_productor
-    st.write("tipo_productor session:", tipo_productor)
-    
-    if len(df_prog_prod) > 0:
-        st.write(
-            "Valores TIPO_PRODUCTOR encontrados:",
-            sorted(
-                {
-                    str(x.get("TIPO_PRODUCTOR", ""))
-                    for x in df_prog_prod
-                }
-            )
-        )
+    perfil = st.session_state.perfil
+
+    st.write("Perfil seleccionado:", perfil)
+    st.write("Destino seleccionado:", destino)
+
     # ==================================================
     # PROGRAMAS POR DESTINO
     # ==================================================
 
     cod_destino = str(destino)[:6]
 
-    programas_destino = {
-        str(fila.get("nombrePrograma", "")).strip()
-        for fila in df_prog_dest
-        if str(fila.get("cod_destino", "")).strip() == cod_destino
-    }
+    programas_destino = set(
+        df_prog_dest.loc[
+            df_prog_dest["cod_destino"].astype(str) == cod_destino,
+            "nombrePrograma"
+        ]
+        .dropna()
+        .astype(str)
+        .str.strip()
+        .unique()
+    )
 
     # ==================================================
-    # PROGRAMAS POR PRODUCTOR
+    # PROGRAMAS POR PERFIL
     # ==================================================
 
-    programas_productor = {
-        str(fila.get("nombrePrograma", "")).strip()
-        for fila in df_prog_prod
-        if str(fila.get("TIPO_PRODUCTOR", "")).strip()
-        == str(tipo_productor).strip()
-    }
+    programas_productor = set(
+        df_prog_prod.loc[
+            df_prog_prod[
+                "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN"
+            ].astype(str).str.strip()
+            ==
+            str(perfil).strip(),
+            "nombrePrograma"
+        ]
+        .dropna()
+        .astype(str)
+        .str.strip()
+        .unique()
+    )
 
     # ==================================================
     # INTERSECCIÓN
     # ==================================================
 
-    programas_validos = (
-        programas_destino.intersection(
-            programas_productor
-        )
+    programas_validos = programas_destino.intersection(
+        programas_productor
     )
 
     if len(programas_validos) == 0:
@@ -65,60 +70,64 @@ def render_programas(
         )
 
         if st.button("⬅ Volver"):
+
             st.session_state.pantalla = "destino"
             st.rerun()
 
         return
 
     # ==================================================
-    # TASAS
+    # TASAS / CONDICIONES
     # ==================================================
 
-    programas_resultado = [
-        fila
-        for fila in df_prog_tasa
-        if str(
-            fila.get("nombrePrograma", "")
-        ).strip() in programas_validos
-    ]
+    programas_resultado = df_prog_tasa.loc[
+        df_prog_tasa["nombrePrograma"]
+        .astype(str)
+        .str.strip()
+        .isin(programas_validos)
+    ].copy()
 
     st.success(
-        f"Se encontraron {len(programas_resultado)} programas."
+        f"Se encontraron {len(programas_resultado)} registros."
     )
 
     # ==================================================
     # VISUALIZACIÓN
     # ==================================================
 
-    for r in programas_resultado:
+    for _, r in programas_resultado.iterrows():
 
         with st.container(border=True):
 
             st.subheader(
-                r.get("nombrePrograma", "")
+                str(r.get("nombrePrograma", ""))
             )
 
             c1, c2, c3, c4 = st.columns(4)
 
             with c1:
+
                 st.metric(
                     "Subsidio",
                     r.get("SUBSIDIO", "")
                 )
 
             with c2:
+
                 st.metric(
                     "Puntos",
                     r.get("PUNTOS_SUBSIDIO", "")
                 )
 
             with c3:
+
                 st.metric(
                     "Tasa",
                     r.get("TASA_REDESCUENTO", "")
                 )
 
             with c4:
+
                 st.metric(
                     "FAG",
                     r.get("FAG", "")
@@ -138,7 +147,10 @@ def render_programas(
 
     with c1:
 
-        if st.button("⬅ Volver"):
+        if st.button(
+            "⬅ Volver",
+            use_container_width=True
+        ):
 
             st.session_state.pantalla = "destino"
             st.rerun()
@@ -147,7 +159,8 @@ def render_programas(
 
         if st.button(
             "Generar resumen ➡",
-            type="primary"
+            type="primary",
+            use_container_width=True
         ):
 
             st.session_state.pantalla = "resumen"
