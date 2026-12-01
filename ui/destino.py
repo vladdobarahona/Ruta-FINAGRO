@@ -87,14 +87,18 @@ def render_destino(df):
 
     st.info(
         f"""
-**Actividad financiable:** {actividad}
-
-**Línea de crédito:** {linea}
-
-**Grupo:** {grupo}
-
-**Destino:** {destino}
-"""
+    **Clasificación:** {st.session_state.tipo_productor}
+    
+    **Perfil:** {st.session_state.perfil}
+    
+    **Actividad financiable:** {actividad}
+    
+    **Línea de crédito:** {linea}
+    
+    **Grupo:** {grupo}
+    
+    **Destino:** {destino}
+    """
     )
 
     # --------------------------------------------------
