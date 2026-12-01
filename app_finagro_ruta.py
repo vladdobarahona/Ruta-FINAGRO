@@ -1,5 +1,4 @@
 import streamlit as st
-import pandas as pd
 
 from datos.carga import (
     cargar_actividad_grupo_destino,
@@ -64,7 +63,7 @@ S.setdefault("grupo", None)
 
 S.setdefault("destino", None)
 
-S.setdefault("programas", pd.DataFrame())
+S.setdefault("programas", [])
 
 # ==================================================
 # NAVEGACIÓN
