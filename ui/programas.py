@@ -44,46 +44,65 @@ def render_programas(
     cod_destino = str(destino)[:6]
 
     programas_destino = set(
+
         df_prog_dest.loc[
-            df_prog_dest["cod_destino"].astype(str)
-            == cod_destino,
+
+            df_prog_dest["cod_destino"]
+            .astype(str)
+            .str.replace(".0", "", regex=False)
+            .str.strip()
+
+            ==
+
+            cod_destino,
+
             "nombrePrograma"
+
         ]
+
         .dropna()
         .astype(str)
         .str.strip()
-        .unique()
+
     )
 
     # ==================================================
-    # PROGRAMAS POR PERFIL
+    # PROGRAMAS POR PRODUCTOR
     # ==================================================
 
     programas_productor = set(
+
         df_prog_prod.loc[
+
             df_prog_prod[
                 "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN"
             ]
             .astype(str)
             .str.strip()
+
             ==
+
             str(perfil).strip(),
+
             "nombrePrograma"
+
         ]
+
         .dropna()
         .astype(str)
         .str.strip()
-        .unique()
+
     )
 
     # ==================================================
     # INTERSECCIÓN
     # ==================================================
 
-    programas_validos = programas_destino.intersection(
-        programas_productor
+    programas_validos = (
+        programas_destino
+        .intersection(programas_productor)
     )
-    
+
     if len(programas_validos) == 0:
 
         st.warning(
@@ -94,7 +113,6 @@ def render_programas(
         )
 
         if st.button("⬅ Volver"):
-
             st.session_state.pantalla = "destino"
             st.rerun()
 
@@ -103,74 +121,90 @@ def render_programas(
     # ==================================================
     # CONDICIONES FINANCIERAS
     # ==================================================
-    
+
     programas_resultado = (
-    
+
         df_prog_tasa[
-    
-            df_prog_tasa["nombrePrograma"]
-            .astype(str)
-            .str.strip()
-            .isin(programas_validos)
-    
+
+            (
+
+                df_prog_tasa["nombrePrograma"]
+                .astype(str)
+                .str.strip()
+                .isin(programas_validos)
+
+            )
+
+            &
+
+            (
+
+                df_prog_tasa[
+                    "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN"
+                ]
+                .astype(str)
+                .str.strip()
+
+                ==
+
+                str(perfil).strip()
+
+            )
+
         ]
-    
+
         .copy()
-    
+
     )
-    # --------------------------------------------------
+
+    # ==================================================
     # DEDUPLICACIÓN
-    # --------------------------------------------------
+    # ==================================================
 
     if "cod_criterio" in programas_resultado.columns:
 
         programas_resultado = (
+
             programas_resultado
-            .drop(columns=["cod_criterio"])
+
+            .drop(
+                columns=["cod_criterio"]
+            )
+
             .drop_duplicates()
+
         )
-    # --------------------------------------------------
+
+    # ==================================================
     # VARIABLES CALCULADAS
-    # --------------------------------------------------
+    # ==================================================
 
     programas_resultado["Tiene Subsidio"] = (
+
         programas_resultado[
             "PERIODO DE RECONOCIMIENTO"
         ]
+
         .notna()
+
     )
 
     programas_resultado["Subsidio Territorial"] = (
+
         programas_resultado[
             "aplicaProgramaSubsidioTerritorial"
         ]
+
         .fillna("")
         .astype(str)
+
         .apply(
-            lambda x: "Sí"
+            lambda x:
+            "Sí"
             if x.strip() == "0"
             else "No"
         )
-    )
 
-    programas_resultado["Tasa Interés Final"] = (
-        programas_resultado.apply(
-            lambda r: construir_tasa(
-                r["TASA BASE DE INTERES"],
-                r["TASA DE INTERÉS"]
-            ),
-            axis=1
-        )
-    )
-
-    programas_resultado["Tasa Redescuento Final"] = (
-        programas_resultado.apply(
-            lambda r: construir_tasa(
-                r["TASA BASE REDESCUENTO"],
-                r["TASA DE REDESCUENTO"]
-            ),
-            axis=1
-        )
     )
 
     # ==================================================
@@ -201,60 +235,137 @@ def render_programas(
             ~df_view["Tiene Subsidio"]
         ]
 
-    st.info(
-        f"""
-    Perfil seleccionado: {perfil}
-    
-    Programas asociados al perfil: {len(programas_productor)}
-    
-    Programas asociados al destino: {len(programas_destino)}
-    
-    Programas compatibles: {len(programas_validos)}
-    """
-    )
     # ==================================================
-    # VISUALIZACIÓN
+    # RESUMEN
     # ==================================================
 
-    for _, r in df_view.iterrows():
+    st.info(
+        f"""
+Perfil seleccionado: {perfil}
+
+Programas asociados al perfil: {len(programas_productor)}
+
+Programas asociados al destino: {len(programas_destino)}
+
+Programas compatibles: {len(programas_validos)}
+"""
+    )
+
+    # ==================================================
+    # UNA TARJETA POR PROGRAMA
+    # ==================================================
+
+    programas_unicos = sorted(
+        df_view["nombrePrograma"]
+        .dropna()
+        .unique()
+    )
+
+    st.success(
+        f"Se encontraron "
+        f"{len(programas_unicos)} "
+        f"programas compatibles."
+    )
+
+    for programa in programas_unicos:
+
+        tmp = df_view[
+            df_view["nombrePrograma"]
+            == programa
+        ]
 
         with st.container(border=True):
 
-            st.subheader(
-                str(r["nombrePrograma"])
+            st.subheader(programa)
+
+            # ------------------------------------
+            # Subsidio
+            # ------------------------------------
+
+            tiene_subsidio = (
+                tmp["Tiene Subsidio"]
+                .any()
+            )
+
+            subsidio_territorial = (
+                tmp["Subsidio Territorial"]
+                .iloc[0]
+            )
+
+            puntos = (
+                tmp["PUNTOS DE SUBSIDIO"]
+                .dropna()
+                .unique()
+            )
+
+            puntos_txt = (
+                "NO"
+                if len(puntos) == 0
+                else ", ".join(
+                    map(str, puntos)
+                )
             )
 
             c1, c2, c3 = st.columns(3)
 
             with c1:
+
                 st.metric(
-                        "Subsidio",
-                        "Sí"
-                        if r["Tiene Subsidio"]
-                        else "No"
-                    )
+                    "Subsidio",
+                    "Sí"
+                    if tiene_subsidio
+                    else "No"
+                )
 
             with c2:
 
                 st.metric(
                     "Subsidio territorial",
-                    r["Subsidio Territorial"]
+                    subsidio_territorial
                 )
 
             with c3:
-                puntos_subsidio = r.get(
-                    "PUNTOS DE SUBSIDIO"
-                )
-                
-                if pd.isna(puntos_subsidio):
-                    puntos_subsidio = "NO"
-                
+
                 st.metric(
                     "Puntos subsidio",
-                    puntos_subsidio
+                    puntos_txt
                 )
-                
-            st.markdown("### Condiciones")
+
+            # ------------------------------------
+            # Tasas
+            # ------------------------------------
+
+            tasa_int_min = (
+                tmp["TASA DE INTERÉS"]
+                .min()
+            )
+
+            tasa_int_max = (
+                tmp["TASA DE INTERÉS"]
+                .max()
+            )
+
+            tasa_red_min = (
+                tmp["TASA DE REDESCUENTO"]
+                .min()
+            )
+
+            tasa_red_max = (
+                tmp["TASA DE REDESCUENTO"]
+                .max()
+            )
+
+            base_interes = (
+                tmp["TASA BASE DE INTERES"]
+                .dropna()
+                .iloc[0]
+            )
+
+            base_redescuento = (
+                tmp["TASA BASE REDESCUENTO"]
+                .dropna()
+                .iloc[0]
+            )
 
             cc1, cc2, cc3 = st.columns(3)
 
@@ -265,7 +376,8 @@ def render_programas(
                 )
 
                 st.write(
-                    r["Tasa Interés Final"]
+                    f"{base_interes}: "
+                    f"{tasa_int_min} a {tasa_int_max}"
                 )
 
             with cc2:
@@ -275,47 +387,69 @@ def render_programas(
                 )
 
                 st.write(
-                    r["Tasa Redescuento Final"]
+                    f"{base_redescuento}: "
+                    f"{tasa_red_min} a {tasa_red_max}"
                 )
 
             with cc3:
+
+                tipos = (
+                    tmp["TIPO DE TASA"]
+                    .dropna()
+                    .unique()
+                )
 
                 st.write(
                     "**Tipo de tasa**"
                 )
 
                 st.write(
-                    str(
-                        r.get(
-                            "TIPO DE TASA",
-                            ""
-                        )
+                    ", ".join(
+                        map(str, tipos)
                     )
                 )
 
-            st.write(
-                "**Plazo (meses):**",
-                r.get(
-                    "PLAZOS EN MESES",
-                    ""
-                )
+            # ------------------------------------
+            # Plazos
+            # ------------------------------------
+
+            plazo_min = (
+                tmp["PLAZOS EN MESES"]
+                .min()
             )
 
-            if pd.notna(
-                r.get(
+            plazo_max = (
+                tmp["PLAZOS EN MESES"]
+                .max()
+            )
+
+            st.write(
+                f"**Plazo (meses):** "
+                f"{plazo_min} a {plazo_max}"
+            )
+
+            reconoc = (
+                tmp[
                     "PERIODO DE RECONOCIMIENTO"
-                )
-            ):
+                ]
+                .dropna()
+                .unique()
+            )
+
+            if len(reconoc) > 0:
 
                 st.write(
-                    "**Periodo de reconocimiento:**",
-                    r[
-                        "PERIODO DE RECONOCIMIENTO"
-                    ]
+                    "**Periodo de reconocimiento:**"
+                )
+
+                st.write(
+                    ", ".join(
+                        map(str, reconoc)
+                    )
                 )
 
     # ==================================================
-    # GUARDAR RESULTADO
+    # RESULTADOS
     # ==================================================
 
     st.session_state.programas = (
