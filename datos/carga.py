@@ -3,7 +3,7 @@ import pandas as pd
 
 BASE = Path(__file__).resolve().parent
 
-
+@st.cache_data
 def cargar_actividad_grupo_destino():
 
     df = pd.read_excel(
@@ -28,7 +28,7 @@ def cargar_actividad_grupo_destino():
 
     return df.fillna("").to_dict(orient="records")
 
-
+@st.cache_data
 def cargar_programa_destino():
 
     df = pd.read_excel(
@@ -38,7 +38,7 @@ def cargar_programa_destino():
 
     return df.fillna("").to_dict(orient="records")
 
-
+@st.cache_data
 def cargar_programa_productor():
 
     df = pd.read_excel(
@@ -48,7 +48,7 @@ def cargar_programa_productor():
 
     return df.fillna("").to_dict(orient="records")
 
-
+@st.cache_data
 def cargar_programa_tasa():
 
     df = pd.read_excel(
@@ -58,7 +58,7 @@ def cargar_programa_tasa():
 
     return df.fillna("").to_dict(orient="records")
 
-
+@st.cache_data
 def cargar_productor_subtipo():
 
     df = pd.read_excel(
