@@ -43,7 +43,7 @@ def cargar_programa_tasa():
 
 
 @st.cache_data
-def cargar_productores():
+def cargar_productor_subtipo():
     return pd.read_excel(
-        BASE / "productores.xlsx"
+        BASE / "productor_subtipo.xlsx"
     )
