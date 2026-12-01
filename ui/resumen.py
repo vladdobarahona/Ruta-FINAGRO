@@ -51,9 +51,11 @@ def render_resumen():
 
     programas = st.session_state.programas
 
-    if programas:
-
-        df = pd.DataFrame(programas)
+    if (
+        programas is not None
+        and isinstance(programas, pd.DataFrame)
+        and not programas.empty
+    ):
 
         st.markdown("### Programas identificados")
 
@@ -73,19 +75,19 @@ def render_resumen():
 
             ]
 
-            if c in df.columns
+            if c in programas.columns
 
         ]
 
         st.dataframe(
-            df[columnas_mostrar],
+            programas[columnas_mostrar],
             use_container_width=True,
             hide_index=True
         )
 
-        # --------------------------------------------
-        # EXCEL
-        # --------------------------------------------
+        # --------------------------------------------------
+        # EXPORTAR EXCEL
+        # --------------------------------------------------
 
         buffer = BytesIO()
 
@@ -94,7 +96,7 @@ def render_resumen():
             engine="openpyxl"
         ) as writer:
 
-            df.to_excel(
+            programas.to_excel(
                 writer,
                 sheet_name="Ruta FINAGRO",
                 index=False
@@ -148,6 +150,6 @@ def render_resumen():
             st.session_state.grupo = None
             st.session_state.destino = None
 
-            st.session_state.programas = []
+            st.session_state.programas = pd.DataFrame()
 
             st.rerun()
