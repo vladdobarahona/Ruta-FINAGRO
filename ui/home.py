@@ -16,7 +16,7 @@ def render_home(
     df_prog_prod,
     df_prog_tasa
 ):
-
+    print(df_agd.columns.tolist())
     # ==================================================
     # ENCABEZADO
     # ==================================================
