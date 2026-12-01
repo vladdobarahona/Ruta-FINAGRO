@@ -1,6 +1,5 @@
 import streamlit as st
 
-
 def render_perfil(df_productor):
 
     clasificacion = st.session_state.tipo_productor
@@ -11,17 +10,13 @@ def render_perfil(df_productor):
         f"Clasificación seleccionada: {clasificacion}"
     )
 
-    perfiles = (
-        df_productor.loc[
-            df_productor[
-                "DES_CLASIFICACION_PRODUCTOR"
-            ] == clasificacion,
-            "DES_SUB_TIPO_PRODUCTOR"
-        ]
-        .dropna()
-        .sort_values()
-        .unique()
-        .tolist()
+    perfiles = sorted(
+        {
+            fila.get("DES_SUB_TIPO_PRODUCTOR", "")
+            for fila in df_productor
+            if fila.get("DES_CLASIFICACION_PRODUCTOR") == clasificacion
+            and fila.get("DES_SUB_TIPO_PRODUCTOR")
+        }
     )
 
     if len(perfiles) == 0:
@@ -34,7 +29,6 @@ def render_perfil(df_productor):
         )
 
         if st.button("⬅ Volver"):
-
             st.session_state.pantalla = "home"
             st.rerun()
 
@@ -65,7 +59,6 @@ def render_perfil(df_productor):
         if st.button("⬅ Volver"):
 
             st.session_state.pantalla = "home"
-
             st.rerun()
 
     with c2:
@@ -76,7 +69,5 @@ def render_perfil(df_productor):
         ):
 
             st.session_state.perfil = seleccion
-
             st.session_state.pantalla = "destino"
-
             st.rerun()
