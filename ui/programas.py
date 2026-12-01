@@ -11,9 +11,10 @@ def render_programas(
     st.subheader("📋 Programas compatibles")
 
     destino = st.session_state.destino
+    
     perfil = st.session_state.perfil
-
-    st.write("Perfil seleccionado:", perfil)
+    
+    st.write("perfil session:", perfil)
     st.write("Destino seleccionado:", destino)
 
     # ==================================================
