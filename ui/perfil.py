@@ -7,8 +7,8 @@ def render_perfil(df_productor):
 
     st.title("Perfil del productor")
 
-    st.caption(
-        f"Clasificación seleccionada: {S.tipo_productor}"
+    st.badge(
+        S.tipo_productor
     )
 
     perfiles = (
@@ -44,7 +44,8 @@ def render_perfil(df_productor):
 
         if st.button(
             "Continuar ➡",
-            use_container_width=True
+            use_container_width=True,
+            type="primary"
         ):
             S.perfil = perfil
             S.pantalla = "destino"
