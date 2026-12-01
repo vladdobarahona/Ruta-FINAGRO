@@ -34,10 +34,17 @@ def cargar_actividad_grupo_destino():
 
 @st.cache_data
 def cargar_programa_destino():
-    return pd.read_excel(
-        BASE / "programa_destino.xlsx",
-        dtype={"cod_destino": str}
+
+    df = pd.read_excel(
+        BASE / "programa_destino.xlsx"
     )
+
+    df["cod_destino"] = (
+        df["cod_destino"]
+        .apply(lambda x: str(x).replace(".0", "").strip())
+    )
+
+    return df
 
 
 @st.cache_data
