@@ -1,8 +1,5 @@
 import streamlit as st
 
-st.write("tipo_productor:", tipo_productor)
-st.write(df_prog_prod[:5])
-
 def render_programas(
     df_prog_dest,
     df_prog_prod,
@@ -13,7 +10,9 @@ def render_programas(
 
     destino = st.session_state.destino
     tipo_productor = st.session_state.tipo_productor
-
+    st.write("tipo_productor:", tipo_productor)
+    st.write("Primeros registros programa_productor:")
+    st.write(df_prog_prod[:5])
     # ==================================================
     # PROGRAMAS POR DESTINO
     # ==================================================
