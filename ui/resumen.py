@@ -60,23 +60,25 @@ def render_resumen():
         st.markdown("### Programas identificados")
 
         columnas_mostrar = [
-
+        
             c for c in [
-
+        
+                "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN",
                 "nombrePrograma",
+                "VALOR MAXIMO DE SUBSIDIO POR BENEFICIARIO",
+                "PERIODO DE RECONOCIMIENTO",
+                "PLAZOS EN MESES",
+                "TIPO DE TASA",
+                "PUNTOS DE SUBSIDIO",
                 "Tiene Subsidio",
                 "Subsidio Territorial",
-                "PUNTOS DE SUBSIDIO",
                 "Tasa Interés Final",
-                "Tasa Redescuento Final",
-                "TIPO DE TASA",
-                "PLAZOS EN MESES",
-                "PERIODO DE RECONOCIMIENTO"
-
+                "Tasa Redescuento Final"
+        
             ]
-
+        
             if c in programas.columns
-
+        
         ]
 
         st.dataframe(
