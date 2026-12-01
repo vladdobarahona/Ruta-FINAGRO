@@ -7,7 +7,8 @@ BASE = Path(__file__).resolve().parent
 def cargar_actividad_grupo_destino():
 
     df = pd.read_excel(
-        BASE / "actividad_grupo_destino.xlsx"
+        BASE / "actividad_grupo_destino.xlsx",
+        engine="openpyxl"
     )
 
     df["cod_destino"] = (
@@ -21,34 +22,48 @@ def cargar_actividad_grupo_destino():
             "ACTIVIDAD_FINANCIABLE": "Actividad financiable",
             "DES_LINEA_CREDITO": "Línea de crédito",
             "DES_GRUPO": "Grupo",
-            "DES_DESTINO_CREDITO_AGR": "Destino"
+            "DES_DESTINO_CREDITO_AGR": "Destino",
         }
     )
 
-    return df
-    
+    return df.fillna("").to_dict(orient="records")
+
+
 def cargar_programa_destino():
 
-    return pd.read_excel(
-        BASE / "programa_destino.xlsx"
+    df = pd.read_excel(
+        BASE / "programa_destino.xlsx",
+        engine="openpyxl"
     )
+
+    return df.fillna("").to_dict(orient="records")
 
 
 def cargar_programa_productor():
 
-    return pd.read_excel(
-        BASE / "programa_productor.xlsx"
+    df = pd.read_excel(
+        BASE / "programa_productor.xlsx",
+        engine="openpyxl"
     )
+
+    return df.fillna("").to_dict(orient="records")
 
 
 def cargar_programa_tasa():
 
-    return pd.read_excel(
-        BASE / "programa_tasa.xlsx"
+    df = pd.read_excel(
+        BASE / "programa_tasa.xlsx",
+        engine="openpyxl"
     )
+
+    return df.fillna("").to_dict(orient="records")
+
 
 def cargar_productor_subtipo():
 
-    return pd.read_excel(
-        BASE / "productor_subtipo.xlsx"
+    df = pd.read_excel(
+        BASE / "productor_subtipo.xlsx",
+        engine="openpyxl"
     )
+
+    return df.fillna("").to_dict(orient="records")
