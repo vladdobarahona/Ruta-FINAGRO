@@ -63,6 +63,18 @@ def cargar_programa_tasa():
 
 @st.cache_data
 def cargar_productor_subtipo():
-    return pd.read_excel(
+
+    df = pd.read_excel(
         BASE / "productor_subtipo.xlsx"
     )
+
+    df["DES_CLASIFICACION_PRODUCTOR"] = (
+        df["DES_CLASIFICACION_PRODUCTOR"]
+        .astype(str)
+        .str.strip()
+        .replace({
+            "NO APLICA": "OTROS PRODUCTORES"
+        })
+    )
+
+    return df
