@@ -197,11 +197,16 @@ def render_programas(
             ~df_view["Tiene Subsidio"]
         ]
 
-
-    st.success(
-        f"Se encontraron "
-        f"{df_view['nombrePrograma'].nunique()} "
-        f"programas compatibles."
+    st.info(
+        f"""
+    Perfil seleccionado: {perfil}
+    
+    Programas asociados al perfil: {len(programas_productor)}
+    
+    Programas asociados al destino: {len(programas_destino)}
+    
+    Programas compatibles: {len(programas_validos)}
+    """
     )
     # ==================================================
     # VISUALIZACIÓN
