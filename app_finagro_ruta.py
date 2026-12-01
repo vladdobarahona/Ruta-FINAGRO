@@ -82,7 +82,8 @@ if S.pantalla == "home":
 elif S.pantalla == "perfil":
 
     render_perfil(
-        df_productor
+        df_productor,
+        df_prog_prod
     )
 
 elif S.pantalla == "destino":
