@@ -120,17 +120,15 @@ def render_home(
     clasificaciones = [
         c
         for c in clasificaciones
-        if c not in [
-            "NO APLICA",
-            "NO INFORMADO"
-        ]
+        if c != "NO INFORMADO"
     ]
 
     orden = [
         "PEQUEÑO INGRESOS BAJOS",
         "PEQUEÑO",
         "MEDIANO",
-        "GRANDE"
+        "GRANDE",
+        "OTROS PRODUCTORES"
     ]
 
     clasificaciones = [
@@ -169,7 +167,14 @@ def render_home(
             Soluciones para proyectos
             empresariales y agroindustriales
             de gran escala.
-            """
+            """,
+        "OTROS PRODUCTORES":
+        """
+        Asociaciones, cooperativas,
+        organizaciones de productores,
+        entes territoriales y otros
+        esquemas de financiación colectiva.
+        """,
     }
 
     iconos = {
@@ -177,7 +182,8 @@ def render_home(
         "PEQUEÑO INGRESOS BAJOS": "🌿",
         "PEQUEÑO": "🌱",
         "MEDIANO": "🚜",
-        "GRANDE": "🏭"
+        "GRANDE": "🏭",
+        "OTROS PRODUCTORES": "🤝",
     }
 
     for i, clasificacion in enumerate(clasificaciones):
