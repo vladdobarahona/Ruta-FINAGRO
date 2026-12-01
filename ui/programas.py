@@ -1,5 +1,7 @@
 import streamlit as st
 
+st.write("tipo_productor:", tipo_productor)
+st.write(df_prog_prod[:5])
 
 def render_programas(
     df_prog_dest,
