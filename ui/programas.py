@@ -79,6 +79,22 @@ def render_programas(
     programas_validos = programas_destino.intersection(
         programas_productor
     )
+    st.write("perfil:", perfil)
+    
+    st.write(
+        "programas destino:",
+        len(programas_destino)
+    )
+    
+    st.write(
+        "programas productor:",
+        len(programas_productor)
+    )
+    
+    st.write(
+        "intersección:",
+        len(programas_validos)
+    )
 
     if len(programas_validos) == 0:
 
