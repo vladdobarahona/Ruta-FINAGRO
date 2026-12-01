@@ -5,18 +5,25 @@ def render_perfil(df_productor):
 
     st.subheader("1️⃣ Perfil del productor")
 
-    clasificacion = st.radio(
-        "Seleccione la clasificación",
-        options=["PP", "MP", "GP"],
-        horizontal=True,
+    clasificaciones = (
+        df_productor["DES_CLASIFICACION_PRODUCTOR"]
+        .dropna()
+        .sort_values()
+        .unique()
+        .tolist()
+    )
+
+    clasificacion = st.selectbox(
+        "Clasificación",
+        clasificaciones,
         key="clasificacion"
     )
 
     perfiles = (
-        df_productor[
-            df_productor["DES_CLASIFICACION_PRODUCTOR"]
-            == clasificacion
-        ]["DES_SUB_TIPO_PRODUCTOR"]
+        df_productor.loc[
+            df_productor["DES_CLASIFICACION_PRODUCTOR"] == clasificacion,
+            "DES_SUB_TIPO_PRODUCTOR"
+        ]
         .dropna()
         .sort_values()
         .unique()
