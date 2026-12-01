@@ -105,15 +105,35 @@ def render_programas(
     # ==================================================
 
     programas_resultado = (
-        df_prog_tasa[
-            df_prog_tasa["nombrePrograma"]
-            .astype(str)
-            .str.strip()
-            .isin(programas_validos)
-        ]
-        .copy()
-    )
 
+    df_prog_tasa[
+    
+            (
+                df_prog_tasa["nombrePrograma"]
+                .astype(str)
+                .str.strip()
+                .isin(programas_validos)
+            )
+    
+            &
+    
+            (
+                df_prog_tasa[
+                    "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN"
+                ]
+                .astype(str)
+                .str.strip()
+    
+                ==
+    
+                str(perfil).strip()
+            )
+    
+        ]
+    
+        .copy()
+    
+    )
     # --------------------------------------------------
     # DEDUPLICACIÓN
     # --------------------------------------------------
