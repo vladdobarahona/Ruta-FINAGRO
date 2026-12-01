@@ -1,23 +1,9 @@
 import streamlit as st
 
 
-def render_perfil(df_productor):
+def render_perfil(df_productor, clasificacion):
 
-    st.subheader("1️⃣ Perfil del productor")
-
-    clasificaciones = (
-        df_productor["DES_CLASIFICACION_PRODUCTOR"]
-        .dropna()
-        .sort_values()
-        .unique()
-        .tolist()
-    )
-
-    clasificacion = st.selectbox(
-        "Clasificación",
-        clasificaciones,
-        key="clasificacion"
-    )
+    st.subheader("Perfil del productor")
 
     perfiles = (
         df_productor.loc[
@@ -31,9 +17,9 @@ def render_perfil(df_productor):
     )
 
     perfil = st.selectbox(
-        "Perfil",
+        "Seleccione su perfil",
         perfiles,
         key="perfil"
     )
 
-    return clasificacion, perfil
+    return perfil
