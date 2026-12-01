@@ -7,11 +7,14 @@ def render_perfil(df_productor):
 
     st.title("Perfil del productor")
 
-    tipo_productor = S.tipo_productor
+    st.caption(
+        f"Clasificación seleccionada: {S.tipo_productor}"
+    )
 
     perfiles = (
         df_productor.loc[
-            df_productor["DES_CLASIFICACION_PRODUCTOR"] == tipo_productor,
+            df_productor["DES_CLASIFICACION_PRODUCTOR"]
+            == S.tipo_productor,
             "DES_SUB_TIPO_PRODUCTOR"
         ]
         .dropna()
@@ -21,11 +24,28 @@ def render_perfil(df_productor):
     )
 
     perfil = st.selectbox(
-        "Seleccione su perfil",
-        perfiles
+        "Seleccione el perfil",
+        perfiles,
+        key="perfil_seleccion"
     )
 
-    if st.button("Continuar"):
-        S.perfil = perfil
-        S.pantalla = "destino"
-        st.rerun()
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        if st.button(
+            "⬅ Volver",
+            use_container_width=True
+        ):
+            S.pantalla = "home"
+            st.rerun()
+
+    with col2:
+
+        if st.button(
+            "Continuar ➡",
+            use_container_width=True
+        ):
+            S.perfil = perfil
+            S.pantalla = "destino"
+            st.rerun()
