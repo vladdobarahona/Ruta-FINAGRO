@@ -1,5 +1,25 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
+
+
+def construir_tasa(base, valor):
+
+    if pd.isna(base):
+        base = ""
+
+    if pd.isna(valor):
+        return str(base)
+
+    try:
+        valor = float(valor)
+
+        signo = "+" if valor >= 0 else "-"
+
+        return f"{base} {signo} {abs(valor)}"
+
+    except Exception:
+
+        return f"{base} {valor}"
 
 
 def render_programas(
@@ -11,11 +31,7 @@ def render_programas(
     st.subheader("📋 Programas compatibles")
 
     destino = st.session_state.destino
-    
     perfil = st.session_state.perfil
-    
-    st.write("perfil session:", perfil)
-    st.write("Destino seleccionado:", destino)
 
     # ==================================================
     # PROGRAMAS POR DESTINO
@@ -25,7 +41,8 @@ def render_programas(
 
     programas_destino = set(
         df_prog_dest.loc[
-            df_prog_dest["cod_destino"].astype(str) == cod_destino,
+            df_prog_dest["cod_destino"].astype(str)
+            == cod_destino,
             "nombrePrograma"
         ]
         .dropna()
@@ -42,7 +59,9 @@ def render_programas(
         df_prog_prod.loc[
             df_prog_prod[
                 "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN"
-            ].astype(str).str.strip()
+            ]
+            .astype(str)
+            .str.strip()
             ==
             str(perfil).strip(),
             "nombrePrograma"
@@ -78,67 +97,221 @@ def render_programas(
         return
 
     # ==================================================
-    # TASAS / CONDICIONES
+    # CONDICIONES FINANCIERAS
     # ==================================================
 
-    programas_resultado = df_prog_tasa.loc[
-        df_prog_tasa["nombrePrograma"]
+    programas_resultado = (
+        df_prog_tasa[
+            df_prog_tasa["nombrePrograma"]
+            .astype(str)
+            .str.strip()
+            .isin(programas_validos)
+        ]
+        .copy()
+    )
+
+    # --------------------------------------------------
+    # DEDUPLICACIÓN
+    # --------------------------------------------------
+
+    if "cod_criterio" in programas_resultado.columns:
+
+        subset_cols = [
+            c
+            for c in programas_resultado.columns
+            if c != "cod_criterio"
+        ]
+
+        programas_resultado = (
+            programas_resultado
+            .drop_duplicates(subset=subset_cols)
+        )
+
+    # --------------------------------------------------
+    # VARIABLES CALCULADAS
+    # --------------------------------------------------
+
+    programas_resultado["Tiene Subsidio"] = (
+        programas_resultado[
+            "PERIODO DE RECONOCIMIENTO"
+        ]
+        .notna()
+    )
+
+    programas_resultado["Subsidio Territorial"] = (
+        programas_resultado[
+            "aplicaProgramaSubsidioTerritorial"
+        ]
+        .fillna("")
         .astype(str)
-        .str.strip()
-        .isin(programas_validos)
-    ].copy()
+        .apply(
+            lambda x: "Sí"
+            if x.strip() == "0"
+            else "No"
+        )
+    )
+
+    programas_resultado["Tasa Interés Final"] = (
+        programas_resultado.apply(
+            lambda r: construir_tasa(
+                r["TASA BASE DE INTERES"],
+                r["TASA DE INTERÉS"]
+            ),
+            axis=1
+        )
+    )
+
+    programas_resultado["Tasa Redescuento Final"] = (
+        programas_resultado.apply(
+            lambda r: construir_tasa(
+                r["TASA BASE REDESCUENTO"],
+                r["TASA DE REDESCUENTO"]
+            ),
+            axis=1
+        )
+    )
+
+    # ==================================================
+    # FILTRO SUBSIDIO
+    # ==================================================
+
+    filtro_subsidio = st.radio(
+        "💵 Programas con subsidio",
+        [
+            "Todos",
+            "Con subsidio",
+            "Sin subsidio"
+        ],
+        horizontal=True
+    )
+
+    df_view = programas_resultado.copy()
+
+    if filtro_subsidio == "Con subsidio":
+
+        df_view = df_view[
+            df_view["Tiene Subsidio"]
+        ]
+
+    elif filtro_subsidio == "Sin subsidio":
+
+        df_view = df_view[
+            ~df_view["Tiene Subsidio"]
+        ]
 
     st.success(
-        f"Se encontraron {len(programas_resultado)} registros."
+        f"Se encontraron {len(df_view)} programas."
     )
 
     # ==================================================
     # VISUALIZACIÓN
     # ==================================================
 
-    for _, r in programas_resultado.iterrows():
+    for _, r in df_view.iterrows():
 
         with st.container(border=True):
 
             st.subheader(
-                str(r.get("nombrePrograma", ""))
+                str(r["nombrePrograma"])
             )
 
-            c1, c2, c3, c4 = st.columns(4)
+            c1, c2, c3 = st.columns(3)
 
             with c1:
 
                 st.metric(
-                    "Subsidio",
-                    r.get("SUBSIDIO", "")
+                    "Tiene subsidio",
+                    "Sí"
+                    if r["Tiene Subsidio"]
+                    else "No"
                 )
 
             with c2:
 
                 st.metric(
-                    "Puntos",
-                    r.get("PUNTOS_SUBSIDIO", "")
+                    "Subsidio territorial",
+                    r["Subsidio Territorial"]
                 )
 
             with c3:
 
                 st.metric(
-                    "Tasa",
-                    r.get("TASA_REDESCUENTO", "")
+                    "Puntos subsidio",
+                    str(
+                        r.get(
+                            "PUNTOS DE SUBSIDIO",
+                            ""
+                        )
+                    )
                 )
 
-            with c4:
+            st.markdown("### Condiciones")
 
-                st.metric(
-                    "FAG",
-                    r.get("FAG", "")
+            cc1, cc2, cc3 = st.columns(3)
+
+            with cc1:
+
+                st.write(
+                    "**Tasa de interés**"
+                )
+
+                st.write(
+                    r["Tasa Interés Final"]
+                )
+
+            with cc2:
+
+                st.write(
+                    "**Tasa redescuento**"
+                )
+
+                st.write(
+                    r["Tasa Redescuento Final"]
+                )
+
+            with cc3:
+
+                st.write(
+                    "**Tipo de tasa**"
+                )
+
+                st.write(
+                    str(
+                        r.get(
+                            "TIPO DE TASA",
+                            ""
+                        )
+                    )
+                )
+
+            st.write(
+                "**Plazo (meses):**",
+                r.get(
+                    "PLAZOS EN MESES",
+                    ""
+                )
+            )
+
+            if pd.notna(
+                r.get(
+                    "PERIODO DE RECONOCIMIENTO"
+                )
+            ):
+
+                st.write(
+                    "**Periodo de reconocimiento:**",
+                    r[
+                        "PERIODO DE RECONOCIMIENTO"
+                    ]
                 )
 
     # ==================================================
     # GUARDAR RESULTADO
     # ==================================================
 
-    st.session_state.programas = programas_resultado
+    st.session_state.programas = (
+        df_view.to_dict("records")
+    )
 
     # ==================================================
     # BOTONES
