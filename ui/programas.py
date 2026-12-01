@@ -254,17 +254,18 @@ def render_programas(
                 )
 
             with c3:
-
+                puntos_subsidio = r.get(
+                    "PUNTOS DE SUBSIDIO"
+                )
+                
+                if pd.isna(puntos_subsidio):
+                    puntos_subsidio = "NO"
+                
                 st.metric(
                     "Puntos subsidio",
-                    str(
-                        r.get(
-                            "PUNTOS DE SUBSIDIO",
-                            ""
-                        )
-                    )
+                    puntos_subsidio
                 )
-
+                
             st.markdown("### Condiciones")
 
             cc1, cc2, cc3 = st.columns(3)
