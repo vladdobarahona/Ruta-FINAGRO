@@ -83,23 +83,7 @@ def render_programas(
     programas_validos = programas_destino.intersection(
         programas_productor
     )
-    st.write("perfil:", perfil)
     
-    st.write(
-        "programas destino:",
-        len(programas_destino)
-    )
-    
-    st.write(
-        "programas productor:",
-        len(programas_productor)
-    )
-    
-    st.write(
-        "intersección:",
-        len(programas_validos)
-    )
-
     if len(programas_validos) == 0:
 
         st.warning(
@@ -136,17 +120,11 @@ def render_programas(
 
     if "cod_criterio" in programas_resultado.columns:
 
-        subset_cols = [
-            c
-            for c in programas_resultado.columns
-            if c != "cod_criterio"
-        ]
-
         programas_resultado = (
             programas_resultado
-            .drop_duplicates(subset=subset_cols)
+            .drop(columns=["cod_criterio"])
+            .drop_duplicates()
         )
-
     # --------------------------------------------------
     # VARIABLES CALCULADAS
     # --------------------------------------------------
@@ -219,10 +197,12 @@ def render_programas(
             ~df_view["Tiene Subsidio"]
         ]
 
-    st.success(
-        f"Se encontraron {len(df_view)} programas."
-    )
 
+    st.success(
+        f"Se encontraron "
+        f"{df_view['nombrePrograma'].nunique()} "
+        f"programas compatibles."
+    )
     # ==================================================
     # VISUALIZACIÓN
     # ==================================================
@@ -238,13 +218,12 @@ def render_programas(
             c1, c2, c3 = st.columns(3)
 
             with c1:
-
                 st.metric(
-                    "Tiene subsidio",
-                    "Sí"
-                    if r["Tiene Subsidio"]
-                    else "No"
-                )
+                        "Subsidio",
+                        "Sí"
+                        if r["Tiene Subsidio"]
+                        else "No"
+                    )
 
             with c2:
 
