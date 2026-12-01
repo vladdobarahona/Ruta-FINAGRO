@@ -7,14 +7,26 @@ BASE = Path(__file__).resolve().parent
 
 @st.cache_data
 def cargar_actividad_grupo_destino():
+
     df = pd.read_excel(
         BASE / "actividad_grupo_destino.xlsx"
     )
+
+    df.columns = df.columns.str.strip()
 
     df["cod_destino"] = (
         df["DES_DESTINO_CREDITO_AGR"]
         .astype(str)
         .str[:6]
+    )
+
+    df = df.rename(
+        columns={
+            "ACTIVIDAD_FINANCIABLE": "Actividad financiable",
+            "DES_LINEA_CREDITO": "Línea de crédito",
+            "DES_GRUPO": "Grupo",
+            "DES_DESTINO_CREDITO_AGR": "Destino"
+        }
     )
 
     return df
