@@ -1,10 +1,15 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
+from io import BytesIO
 
 
 def render_resumen():
 
     st.subheader("✅ Resumen de la Ruta FINAGRO")
+
+    # ==================================================
+    # PERFIL
+    # ==================================================
 
     st.markdown("### Perfil seleccionado")
 
@@ -19,8 +24,18 @@ def render_resumen():
     )
 
     st.write(
-        f"**Categoría:** "
-        f"{st.session_state.categoria}"
+        f"**Actividad financiable:** "
+        f"{st.session_state.actividad}"
+    )
+
+    st.write(
+        f"**Línea de crédito:** "
+        f"{st.session_state.linea_credito}"
+    )
+
+    st.write(
+        f"**Grupo:** "
+        f"{st.session_state.grupo}"
     )
 
     st.write(
@@ -30,42 +45,61 @@ def render_resumen():
 
     st.divider()
 
+    # ==================================================
+    # PROGRAMAS
+    # ==================================================
+
     programas = st.session_state.programas
 
-    if programas is not None and not programas.empty:
+    if programas:
+
+        df = pd.DataFrame(programas)
 
         st.markdown("### Programas identificados")
 
+        columnas_mostrar = [
+
+            c for c in [
+
+                "nombrePrograma",
+                "Tiene Subsidio",
+                "Subsidio Territorial",
+                "PUNTOS DE SUBSIDIO",
+                "Tasa Interés Final",
+                "Tasa Redescuento Final",
+                "TIPO DE TASA",
+                "PLAZOS EN MESES",
+                "PERIODO DE RECONOCIMIENTO"
+
+            ]
+
+            if c in df.columns
+
+        ]
+
         st.dataframe(
-            programas[
-                [
-                    "PROGRAMA",
-                    "SUBSIDIO",
-                    "PUNTOS_SUBSIDIO",
-                    "TASA_REDESCUENTO",
-                    "FAG",
-                    "VIGENCIA"
-                ]
-            ],
+            df[columnas_mostrar],
             use_container_width=True,
             hide_index=True
         )
 
-        from io import BytesIO
-        import pandas as pd
+        # --------------------------------------------
+        # EXCEL
+        # --------------------------------------------
+
         buffer = BytesIO()
 
         with pd.ExcelWriter(
             buffer,
             engine="openpyxl"
         ) as writer:
-        
-            programas.to_excel(
+
+            df.to_excel(
                 writer,
                 sheet_name="Ruta FINAGRO",
                 index=False
             )
-        
+
         st.download_button(
             "⬇ Descargar resultados en Excel",
             data=buffer.getvalue(),
@@ -73,27 +107,47 @@ def render_resumen():
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         )
 
+    else:
+
+        st.warning(
+            "No existen programas para exportar."
+        )
+
     st.divider()
+
+    # ==================================================
+    # BOTONES
+    # ==================================================
 
     c1, c2 = st.columns(2)
 
     with c1:
 
-        if st.button("⬅ Volver"):
+        if st.button(
+            "⬅ Volver",
+            use_container_width=True
+        ):
 
             st.session_state.pantalla = "programas"
             st.rerun()
 
     with c2:
 
-        if st.button("🏠 Inicio"):
+        if st.button(
+            "🏠 Inicio",
+            use_container_width=True
+        ):
 
             st.session_state.pantalla = "home"
 
             st.session_state.tipo_productor = None
             st.session_state.perfil = None
-            st.session_state.categoria = None
+
+            st.session_state.actividad = None
+            st.session_state.linea_credito = None
+            st.session_state.grupo = None
             st.session_state.destino = None
-            st.session_state.programas = pd.DataFrame()
+
+            st.session_state.programas = []
 
             st.rerun()
