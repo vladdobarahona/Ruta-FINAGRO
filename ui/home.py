@@ -79,7 +79,7 @@ def render_home(
 
         st.metric(
             "Actividades financiables",
-            df_agd["ACTIVIDAD_FINANCIABLE"].nunique()
+            df_agd["Actividad financiable"].nunique()
         )
 
     with m3:
