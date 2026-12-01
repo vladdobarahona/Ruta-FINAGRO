@@ -11,9 +11,13 @@ def construir_tasa(base, valor):
         return str(base)
 
     try:
+
         valor = float(valor)
 
-        signo = "+" if valor >= 0 else "-"
+        if valor == 0:
+            return str(base)
+
+        signo = "+" if valor > 0 else "-"
 
         return f"{base} {signo} {abs(valor)}"
 
