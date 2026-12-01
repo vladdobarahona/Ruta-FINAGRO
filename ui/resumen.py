@@ -1,6 +1,8 @@
 import pandas as pd
 import streamlit as st
+
 from io import BytesIO
+from datetime import datetime
 
 
 def render_resumen():
@@ -8,39 +10,47 @@ def render_resumen():
     st.subheader("✅ Resumen de la Ruta FINAGRO")
 
     # ==================================================
-    # PERFIL
+    # DATOS DE LA CONSULTA
     # ==================================================
 
-    st.markdown("### Perfil seleccionado")
-
-    st.write(
-        f"**Tipo Productor:** "
-        f"{st.session_state.tipo_productor}"
+    fecha_consulta = datetime.now().strftime(
+        "%Y-%m-%d %H:%M:%S"
     )
 
-    st.write(
-        f"**Perfil:** "
-        f"{st.session_state.perfil}"
-    )
+    datos_consulta = pd.DataFrame({
 
-    st.write(
-        f"**Actividad financiable:** "
-        f"{st.session_state.actividad}"
-    )
+        "Campo": [
 
-    st.write(
-        f"**Línea de crédito:** "
-        f"{st.session_state.linea_credito}"
-    )
+            "Fecha consulta",
+            "Tipo Productor",
+            "Perfil",
+            "Actividad financiable",
+            "Línea de crédito",
+            "Grupo",
+            "Destino"
 
-    st.write(
-        f"**Grupo:** "
-        f"{st.session_state.grupo}"
-    )
+        ],
 
-    st.write(
-        f"**Destino:** "
-        f"{st.session_state.destino}"
+        "Valor": [
+
+            fecha_consulta,
+            st.session_state.tipo_productor,
+            st.session_state.perfil,
+            st.session_state.actividad,
+            st.session_state.linea_credito,
+            st.session_state.grupo,
+            st.session_state.destino
+
+        ]
+
+    })
+
+    st.markdown("### Información de la consulta")
+
+    st.dataframe(
+        datos_consulta,
+        use_container_width=True,
+        hide_index=True
     )
 
     st.divider()
@@ -60,9 +70,9 @@ def render_resumen():
         st.markdown("### Programas identificados")
 
         columnas_mostrar = [
-        
+
             c for c in [
-        
+
                 "NOMBRE TIPO DE PRODUCTOR Ó AGRUPACIÓN",
                 "nombrePrograma",
                 "VALOR MAXIMO DE SUBSIDIO POR BENEFICIARIO",
@@ -74,11 +84,11 @@ def render_resumen():
                 "Subsidio Territorial",
                 "Tasa Interés Final",
                 "Tasa Redescuento Final"
-        
+
             ]
-        
+
             if c in programas.columns
-        
+
         ]
 
         st.dataframe(
@@ -87,9 +97,9 @@ def render_resumen():
             hide_index=True
         )
 
-        # --------------------------------------------------
+        # ==================================================
         # EXPORTAR EXCEL
-        # --------------------------------------------------
+        # ==================================================
 
         buffer = BytesIO()
 
@@ -98,9 +108,15 @@ def render_resumen():
             engine="openpyxl"
         ) as writer:
 
-            programas.to_excel(
+            datos_consulta.to_excel(
                 writer,
-                sheet_name="Ruta FINAGRO",
+                sheet_name="Consulta",
+                index=False
+            )
+
+            programas[columnas_mostrar].to_excel(
+                writer,
+                sheet_name="Programas",
                 index=False
             )
 
