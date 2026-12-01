@@ -240,7 +240,7 @@ def render_programas(
 
     filtro_subsidio = st.radio(
 
-        "💵 Programas con subsidio",
+        "💵 Programas con o sin subsidio",
 
         [
             "Todos",
