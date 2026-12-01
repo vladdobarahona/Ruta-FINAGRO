@@ -14,10 +14,11 @@ def render_resumen():
     # DATOS DE LA CONSULTA
     # ==================================================
 
-    fecha_consulta = datetime.now().strftime(
-        "%Y-%m-%d %H:%M:%S"
+    fecha_consulta = datetime.now(
+        ZoneInfo("America/Bogota")
+    ).strftime(
+        "%Y-%m-%d %H:%M:%S COT"
     )
-
     datos_consulta = pd.DataFrame({
 
         "Campo": [
