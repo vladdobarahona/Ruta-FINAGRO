@@ -10,9 +10,18 @@ def render_programas(
 
     destino = st.session_state.destino
     tipo_productor = st.session_state.tipo_productor
-    st.write("tipo_productor:", tipo_productor)
-    st.write("Primeros registros programa_productor:")
-    st.write(df_prog_prod[:5])
+    st.write("tipo_productor session:", tipo_productor)
+    
+    if len(df_prog_prod) > 0:
+        st.write(
+            "Valores TIPO_PRODUCTOR encontrados:",
+            sorted(
+                {
+                    str(x.get("TIPO_PRODUCTOR", ""))
+                    for x in df_prog_prod
+                }
+            )
+        )
     # ==================================================
     # PROGRAMAS POR DESTINO
     # ==================================================
