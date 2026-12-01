@@ -17,7 +17,7 @@ def render_destino(df):
     )
 
     actividad = st.selectbox(
-        "Actividad financiable",
+        f"Actividad financiable ({len(actividades)})",
         actividades
     )
 
@@ -37,7 +37,7 @@ def render_destino(df):
     )
 
     linea = st.selectbox(
-        "Línea de crédito",
+        f"Línea de crédito ({len(lineas)})",
         lineas
     )
 
@@ -57,7 +57,7 @@ def render_destino(df):
     )
 
     grupo = st.selectbox(
-        "Grupo",
+        f"Grupo ({len(grupos)})",
         grupos
     )
 
@@ -77,7 +77,7 @@ def render_destino(df):
     )
 
     destino = st.selectbox(
-        "Destino específico",
+        f"Destino específico ({len(destinos)})",
         destinos
     )
 
@@ -87,14 +87,14 @@ def render_destino(df):
 
     st.info(
         f"""
-        Actividad financiable: {actividad}
+**Actividad financiable:** {actividad}
 
-        Línea de crédito: {linea}
+**Línea de crédito:** {linea}
 
-        Grupo: {grupo}
+**Grupo:** {grupo}
 
-        Destino: {destino}
-        """
+**Destino:** {destino}
+"""
     )
 
     # --------------------------------------------------
@@ -105,8 +105,10 @@ def render_destino(df):
 
     with c1:
 
-        if st.button("⬅ Volver"):
-
+        if st.button(
+            "⬅ Volver",
+            use_container_width=True
+        ):
             st.session_state.pantalla = "perfil"
             st.rerun()
 
@@ -114,17 +116,13 @@ def render_destino(df):
 
         if st.button(
             "Ver programas ➡",
-            type="primary"
+            type="primary",
+            use_container_width=True
         ):
-
             st.session_state.actividad = actividad
-
             st.session_state.linea_credito = linea
-
             st.session_state.grupo = grupo
-
             st.session_state.destino = destino
 
             st.session_state.pantalla = "programas"
-
             st.rerun()
